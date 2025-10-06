@@ -1,0 +1,24 @@
+# Ollama Configuration for your system
+# Based on current verification of your computer
+
+# YOUR OLLAMA INFORMATION:
+# Installed version: 0.12.3
+# Default URL: http://localhost:11434
+# Status: Working
+
+# RECOMMENDED MODELS FOR DOWNLOAD:
+# ollama pull llama3.2      # Latest (downloaded)
+# ollama pull llama3.1      # Previous stable version  
+# ollama pull mistral       # Fast and efficient model
+# ollama pull phi3          # Small model (3B parameters)
+
+# USEFUL COMMANDS:
+# ollama list               # View installed models
+# ollama ps                 # View running models
+# ollama pull <model>       # Download model
+# ollama run <model>        # Test model in terminal
+# ollama serve              # Start server (if not running)
+
+# CHAT CONFIGURATION:
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2
