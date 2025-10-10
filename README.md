@@ -5,7 +5,7 @@ An interactive chat application that uses Streamlit for the frontend and LangCha
 ## 🚀 Features
 
 - **User-friendly interface**: Web interface built with Streamlit
-- **Multiple LLM providers**: Support for OpenAI and Ollama
+- **Multiple LLM providers**: Support for OpenAI, Google Gemini, and Ollama
 - **Conversation memory**: Maintains conversation context
 - **Flexible configuration**: Adjust temperature, model and other settings
 - **Real-time statistics**: Track the number of messages exchanged
@@ -40,7 +40,7 @@ An interactive chat application that uses Streamlit for the frontend and LangCha
    ```
 
 2. **Configure the LLM model**:
-   - In the sidebar, choose between OpenAI or Ollama
+   - In the sidebar, choose between OpenAI, Gemini, or Ollama
    - Configure the necessary credentials
    - Click "Configure Model"
 
@@ -55,6 +55,12 @@ An interactive chat application that uses Streamlit for the frontend and LangCha
 - **Requirements**: OpenAI API key
 - **Supported models**: gpt-3.5-turbo, gpt-4, gpt-4-turbo-preview
 - **Setup**: Enter your API key in the sidebar
+
+### Google Gemini
+- **Requirements**: Google AI Studio API key
+- **Supported models**: gemini-pro, gemini-pro-vision, gemini-1.5-pro, gemini-1.5-flash
+- **Setup**: Get API key at [Google AI Studio](https://makersuite.google.com/app/apikey)
+- **Features**: Advanced reasoning, multimodal capabilities (vision models)
 
 ### Ollama
 - **Requirements**: Ollama server running locally
@@ -93,6 +99,11 @@ The chat automatically maintains conversation context using LangChain's `Convers
 - Check if the API key is correct
 - Confirm there are available credits in your account
 - Verify the selected model is available
+
+### Gemini API error
+- Check if the Google API key is correct
+- Verify the API key has Gemini access enabled
+- Ensure you're within the API usage limits
 
 ### Dependency issues
 - Update pip: `pip install --upgrade pip`

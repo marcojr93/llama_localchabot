@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_community.llms import Ollama
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.schema import HumanMessage, AIMessage
 from langchain.memory import ConversationBufferMemory
 from langchain.chains import ConversationChain
@@ -43,6 +44,19 @@ def setup_llm(model_type, **kwargs):
             model=model,
             base_url=base_url,
             temperature=kwargs.get("temperature", 0.7)
+        )
+    
+    elif model_type == "Gemini":
+        api_key = kwargs.get("api_key") or os.getenv("GOOGLE_API_KEY")
+        model = kwargs.get("model", "gemini-pro")
+        if not api_key:
+            st.error("Please provide a Google API key")
+            return None
+        return ChatGoogleGenerativeAI(
+            google_api_key=api_key,
+            model=model,
+            temperature=kwargs.get("temperature", 0.7),
+            convert_system_message_to_human=True
         )
     
     return None
@@ -92,7 +106,7 @@ def main():
         # Model type selection
         model_type = st.selectbox(
             "Choose LLM type:",
-            ["OpenAI", "Ollama"],
+            ["OpenAI", "Ollama", "Gemini"],
             help="Select the LLM provider you want to use"
         )
         
@@ -172,6 +186,50 @@ def main():
                 if st.button(f"⬇️ Download {model_name}", key="download_model"):
                     st.info(f"To download the model, run in terminal: `ollama pull {model_name}`")
         
+        elif model_type == "Gemini":
+            st.subheader("Gemini Settings")
+            api_key = st.text_input(
+                "Google API Key:",
+                type="password",
+                value=os.getenv("GOOGLE_API_KEY", ""),
+                help="Enter your Google AI Studio API key"
+            )
+            
+            # Gemini model options
+            gemini_models = [
+                "gemini-pro",           # Standard Gemini Pro
+                "gemini-pro-vision",    # Gemini Pro with vision capabilities
+                "gemini-1.5-pro",       # Latest Gemini 1.5 Pro
+                "gemini-1.5-flash"      # Faster Gemini 1.5 Flash
+            ]
+            
+            model_name = st.selectbox(
+                "Model:",
+                gemini_models,
+                help="Select the Gemini model"
+            )
+            
+            # Information about selected model
+            st.info(f"📋 Selected model: **{model_name}**")
+            
+            # Model descriptions
+            model_descriptions = {
+                "gemini-pro": "Standard Gemini Pro model for text generation",
+                "gemini-pro-vision": "Gemini Pro with image understanding capabilities",
+                "gemini-1.5-pro": "Latest Gemini 1.5 Pro with improved performance",
+                "gemini-1.5-flash": "Faster Gemini 1.5 model optimized for speed"
+            }
+            
+            if model_name in model_descriptions:
+                st.caption(model_descriptions[model_name])
+            
+            # API key validation
+            if api_key:
+                st.success("✅ API key provided")
+            else:
+                st.warning("⚠️ Please provide a Google API key to use Gemini")
+                st.info("Get your API key at: https://makersuite.google.com/app/apikey")
+        
         # General settings
         temperature = st.slider(
             "Temperature:",
@@ -192,11 +250,18 @@ def main():
                         model=model_name,
                         temperature=temperature
                     )
-                else:  # Ollama
+                elif model_type == "Ollama":
                     llm = setup_llm(
                         model_type,
                         model=model_name,
                         base_url=base_url,
+                        temperature=temperature
+                    )
+                elif model_type == "Gemini":
+                    llm = setup_llm(
+                        model_type,
+                        api_key=api_key,
+                        model=model_name,
                         temperature=temperature
                     )
                 

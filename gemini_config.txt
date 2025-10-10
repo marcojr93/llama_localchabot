@@ -1,0 +1,37 @@
+# Google Gemini Configuration Guide
+# Instructions for setting up Google Gemini API
+
+# GETTING GOOGLE API KEY:
+# 1. Go to Google AI Studio: https://makersuite.google.com/app/apikey
+# 2. Sign in with your Google account
+# 3. Click "Create API Key"
+# 4. Copy the generated API key
+# 5. Add it to your .env file as GOOGLE_API_KEY=your_key_here
+
+# AVAILABLE MODELS:
+# gemini-pro           - Standard text generation model
+# gemini-pro-vision    - Text + image understanding capabilities
+# gemini-1.5-pro       - Latest model with improved performance
+# gemini-1.5-flash     - Optimized for speed and efficiency
+
+# FEATURES:
+# - Advanced reasoning capabilities
+# - Long context windows (up to 2M tokens for 1.5 models)
+# - Multimodal support (text, images, code)
+# - Fast response times
+# - Competitive pricing
+
+# USAGE LIMITS:
+# - Free tier: 15 requests per minute
+# - Paid tier: Higher limits based on your billing account
+# - Check current limits at: https://ai.google.dev/pricing
+
+# BEST PRACTICES:
+# - Use gemini-1.5-flash for fast, simple queries
+# - Use gemini-1.5-pro for complex reasoning tasks
+# - Use gemini-pro-vision when you need image analysis
+# - Monitor your API usage in Google Cloud Console
+
+# CONFIGURATION FOR CHAT:
+GOOGLE_API_KEY=your_google_api_key_here
+GEMINI_MODEL=gemini-pro
